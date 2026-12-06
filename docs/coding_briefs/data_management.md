@@ -375,7 +375,7 @@ Example:
 ```
 
 > **Current shape.** The example above is illustrative. The authoritative,
-> current manifest lives at `config/wall_plates/asset_manifest.json` under a
+> current manifest lives at `web-config/config/wall_plates/asset_manifest.json` under a
 > top-level `parts` key, without `schema_version` or `coordinate_space`. The
 > per-entry part category is stored in the `category` field (originally named
 > `asset_type`; legacy documents are migrated on load). There is no
@@ -933,7 +933,7 @@ assets/
 For the first implementation, keeping all GLB files in one folder is also acceptable:
 
 ```text
-frontend/public/assets/glb/
+web-config/frontend/public/assets/glb/
 ```
 
 The structured folder hierarchy can be introduced as the asset count grows.

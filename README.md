@@ -12,17 +12,32 @@ This project defines the **Latoun Product Model**, or **LPM**:
 
 > LPM is the data model and configuration system that describes Latoun products, validates allowed combinations, generates BOMs, calculates prices, connects to 3D assets, and supports future sales/manufacturing workflows.
 
-The goal of this repository is to build the documentation, database, local web configurator, front end, back end, and 3D data pipeline needed to support Latoun’s first product family.
+This repository is the shared home for the wider Latoun project. It contains the product documentation, local web configurator, project-development tools, and a separately owned CAD workspace.
 
-> **Run the v0.1 configurator:** from the repo root run `setup_local.bat` once, then `run_local.bat`. See [docs/running.md](docs/running.md) for full instructions. The app opens at http://localhost:5173 and the API docs at http://localhost:8000/docs.
+> **Run the v0.1 configurator:** open `web-config/`, run `setup_local.bat` once, then `run_local.bat`. See [docs/running.md](docs/running.md) for full instructions. The app opens at http://localhost:5173 and the API docs at http://localhost:8000/docs.
 
 For the preliminary supplier inquiry and instructions to regenerate its PDF and Alibaba text, see [docs/rfq.md](docs/rfq.md).
+
+## Repository Structure
+
+```text
+latoun/
+├── AGENTS.md
+├── README.md
+├── .gitignore
+├── docs/           Shared project and configurator documentation
+├── web-config/     Configurator frontend, backend, data, and runtime scripts
+├── project-dev/    General project-development data and utilities
+└── cad/            Separately owned SOLIDWORKS/CAD workspace
+```
+
+The first utility under `project-dev/` is the RFQ generator at `project-dev/tools/rfq/`. This area can be reorganized later as more project-development data is added.
 
 ## Repository and CAD Project Boundary
 
 This repository is shared by two separately operated Codex projects:
 
-- The main Latoun project owns the product model, configurator, backend, frontend, web-render assets, and documentation outside `cad/`.
+- The main Latoun project owns `web-config/`, `project-dev/`, the product model, and shared documentation outside `cad/`.
 - The CAD project runs on the work VDI where the SOLIDWORKS license is available. It owns all SOLIDWORKS data, CAD references, CAD automation, validation reports, and CAD-specific documentation under `cad/`.
 
 The ownership boundary is strict. Main-project agents must not modify anything in `cad/`, and CAD-project agents must not modify anything outside `cad/`. Cross-project changes should be documented or requested for the owning project rather than applied across the boundary.
@@ -30,7 +45,7 @@ The ownership boundary is strict. Main-project agents must not modify anything i
 Engineering CAD and browser-preview geometry are related but distinct:
 
 - `cad/` contains the authoritative native engineering models and CAD documentation.
-- `frontend/public/assets/` and `config/wall_plates/asset_manifest.json` contain application-facing GLB assets and their runtime registration.
+- `web-config/frontend/public/assets/` and `web-config/config/wall_plates/asset_manifest.json` contain application-facing GLB assets and their runtime registration.
 - Houdini may still be used to prepare or export browser-render assets, but it is not the source of truth for SOLIDWORKS engineering geometry.
 
 For CAD work, follow `cad/AGENTS.md` and the current documents under `cad/docs/`. CAD inputs and generated outputs are local working data and are intentionally kept out of the main application workflow.
@@ -1455,8 +1470,8 @@ hardware_type:
   Sub-types a hardware part (currently only `plate_screws`).
 ```
 
-The manifest lives at `config/wall_plates/asset_manifest.json` and the GLB
-files under `frontend/public/assets/wall_plates/`. See
+The manifest lives at `web-config/config/wall_plates/asset_manifest.json` and the GLB
+files under `web-config/frontend/public/assets/wall_plates/`. See
 [docs/coding_briefs/aset_manifest_manager.md](docs/coding_briefs/aset_manifest_manager.md)
 and [docs/coding_briefs/data_management.md](docs/coding_briefs/data_management.md)
 for the full contract.
@@ -1729,64 +1744,39 @@ wall box compatibility
 
 ---
 
-# 21. Project Structure Draft
+# 21. Repository Structure
 
-Suggested repository structure:
+Current top-level organization:
 
 ```text
 latoun/
+├── AGENTS.md
 ├── README.md
+├── .gitignore
 ├── docs/
-│   ├── product-model.md
-│   ├── terminology.md
-│   ├── database-schema.md
-│   ├── configuration-rules.md
-│   ├── bom-generation.md
-│   ├── three-d-pipeline.md
-│   ├── manufacturing.md
-│   └── compliance.md
-├── backend/
-│   ├── app/
-│   │   ├── main.py
-│   │   ├── database.py
-│   │   ├── models/
-│   │   ├── schemas/
-│   │   ├── routes/
-│   │   ├── services/
-│   │   │   ├── validation_service.py
-│   │   │   ├── bom_service.py
-│   │   │   ├── pricing_service.py
-│   │   │   └── asset_service.py
-│   │   └── seed/
-│   ├── tests/
-│   └── requirements.txt
-├── frontend/
-│   ├── src/
-│   │   ├── components/
-│   │   ├── configurator/
-│   │   ├── three/
-│   │   ├── api/
-│   │   └── types/
-│   ├── public/
-│   └── package.json
-├── assets/
-│   ├── usd/
-│   ├── glb/
-│   ├── textures/
-│   ├── previews/
-│   └── drawings/
-├── data/
-│   ├── latoun.sqlite
-│   ├── seed_catalog.json
-│   └── examples/
-├── scripts/
-│   ├── seed_database.py
-│   ├── export_bom.py
-│   └── validate_configuration.py
-└── docker/
-    ├── Dockerfile
-    └── docker-compose.yml
+│   ├── coding_briefs/
+│   ├── images/
+│   ├── rfq.md
+│   └── running.md
+├── web-config/
+│   ├── backend/
+│   ├── frontend/
+│   ├── config/
+│   ├── data/
+│   ├── scripts/
+│   ├── .env.example
+│   ├── setup_local.bat
+│   └── run_local.bat
+├── project-dev/
+│   └── tools/
+│       └── rfq/
+└── cad/
 ```
+
+Keep shared documentation in `docs/`. Keep the complete configurator runtime
+under `web-config/`. Use `project-dev/` for new non-CAD project-development
+data and utilities; reorganize it only when its contents justify more structure.
+The separately operated CAD project exclusively owns `cad/`.
 
 ---
 

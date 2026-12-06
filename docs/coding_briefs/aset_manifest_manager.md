@@ -7,7 +7,7 @@
 > file name** (e.g. `1gang_plate.glb`). The backend joins
 > `glb_folder + file` into the full public URL when resolving render state, so
 > anything downstream (viewport/assembly) still sees a full URL. The
-> `frontend/public` filesystem base is **not** stored in the manifest — it is a
+> `web-config/frontend/public` filesystem base is **not** stored in the manifest — it is a
 > backend constant (`settings.repository_root / "frontend" / "public"`) derived
 > at runtime, so the repo stays portable (no absolute machine paths anywhere).
 > Legacy manifests that stored a full path in `file` migrate automatically:
@@ -127,7 +127,7 @@ Move the manifest reference from:
 to:
 
 ```text
-/config/wall_plates/asset_manifest.json
+/web-config/config/wall_plates/asset_manifest.json
 ```
 
 The GLB asset root becomes:
@@ -227,7 +227,7 @@ It is not intended to become a universal manifest for every future Latoun produc
 Future product families may have separate manifests, for example:
 
 ```text
-/config/wall_plates/asset_manifest.json
+/web-config/config/wall_plates/asset_manifest.json
 /config/door_hardware/asset_manifest.json
 /config/table_lamps/asset_manifest.json
 ```
@@ -1836,7 +1836,7 @@ Follow existing API response conventions if they differ.
 The backend must write only to the configured manifest path:
 
 ```text
-/config/wall_plates/asset_manifest.json
+/web-config/config/wall_plates/asset_manifest.json
 ```
 
 Do not accept arbitrary filesystem destinations from the frontend.
@@ -2037,7 +2037,7 @@ This task must migrate the current manifest data.
 ### New manifest location
 
 ```text
-/config/wall_plates/asset_manifest.json
+/web-config/config/wall_plates/asset_manifest.json
 ```
 
 ### Old GLB URLs
@@ -2742,7 +2742,7 @@ Assembly | Geometry | Materials | Assignments
 2. Geometry loads:
 
 ```text
-/config/wall_plates/asset_manifest.json
+/web-config/config/wall_plates/asset_manifest.json
 ```
 
 3. Assembly uses the same new manifest location.

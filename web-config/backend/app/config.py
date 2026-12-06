@@ -9,7 +9,7 @@ from __future__ import annotations
 import os
 from pathlib import Path
 
-# backend/app/config.py -> repository root is three levels up.
+# backend/app/config.py -> web-config root is three levels up.
 REPOSITORY_ROOT = Path(__file__).resolve().parents[2]
 
 

@@ -6,10 +6,10 @@ The visual reference shows a toggle switch. The broader product model also consi
 
 ## Rebuild
 
-The editable Alibaba text is `tools/rfq/detailed_requirements.txt`. The PDF content is in `tools/rfq/create_rfq.py`. Install Python packages `reportlab`, `Pillow`, and `pypdf`, then from the repository root run:
+The editable Alibaba text is `project-dev/tools/rfq/detailed_requirements.txt`. The PDF content is in `project-dev/tools/rfq/create_rfq.py`. Install Python packages `reportlab`, `Pillow`, and `pypdf`, then from the repository root run:
 
 ```powershell
-python tools/rfq/create_rfq.py --image "C:\Users\kko8\OneDrive\projects\latoun\RFQ\renders\latoun_devices.jpg" --drawings "C:\Users\kko8\OneDrive\projects\latoun\prod\3D\render\model_to_blueprint\005\drawings.pdf" --output-dir "C:\Users\kko8\OneDrive\projects\latoun\RFQ"
+python project-dev/tools/rfq/create_rfq.py --image "C:\Users\kko8\OneDrive\projects\latoun\RFQ\renders\latoun_devices.jpg" --drawings "C:\Users\kko8\OneDrive\projects\latoun\prod\3D\render\model_to_blueprint\005\drawings.pdf" --output-dir "C:\Users\kko8\OneDrive\projects\latoun\RFQ"
 ```
 
 This writes `Latoun_Preliminary_RFQ.pdf` and `Alibaba_Detailed_Requirements.txt`. The output directory and render are local project files, outside the repository; do not commit them unintentionally. Review the PDF and Alibaba form before posting. The sample, pilot and production quantities are quote scenarios, not an order; the Alibaba form's sourcing quantity should be chosen by the buyer.
