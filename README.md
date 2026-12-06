@@ -18,7 +18,7 @@ This repository is the shared home for the wider Latoun project. It contains the
 
 For hosting and release updates, see [the Hugging Face deployment guide](docs/web-config/hugging-face.md). The [configurator documentation index](docs/web-config/README.md) links local development and coding briefs.
 
-For the preliminary supplier inquiry and instructions to regenerate its PDF and Alibaba text, see [docs/rfq.md](docs/rfq.md).
+For the preliminary supplier inquiry and instructions to regenerate its PDF and Alibaba text, see [docs/project-dev/rfq.md](docs/project-dev/rfq.md).
 
 ## Repository Structure
 
@@ -1764,7 +1764,8 @@ latoun/
 │   │   └── coding_briefs/
 │   ├── images/
 │   │   └── product-model/
-│   └── rfq.md
+│   └── project-dev/
+│       └── rfq.md
 ├── web-config/
 │   ├── backend/
 │   ├── frontend/
