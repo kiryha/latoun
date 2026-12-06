@@ -17,3 +17,4 @@ data/threejs_scene.json
 
 # Environment
 .env
+.tmp

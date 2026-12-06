@@ -16,6 +16,8 @@ The goal of this repository is to build the documentation, database, local web c
 
 > **Run the v0.1 configurator:** from the repo root run `setup_local.bat` once, then `run_local.bat`. See [docs/running.md](docs/running.md) for full instructions. The app opens at http://localhost:5173 and the API docs at http://localhost:8000/docs.
 
+For the preliminary supplier inquiry and instructions to regenerate its PDF and Alibaba text, see [docs/rfq.md](docs/rfq.md).
+
 ## Repository and CAD Project Boundary
 
 This repository is shared by two separately operated Codex projects:

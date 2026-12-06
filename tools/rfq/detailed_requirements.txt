@@ -1,0 +1,19 @@
+We are developing Latoun, a premium architectural electrical hardware brand for the US market, and seek an OEM/ODM manufacturing partner for custom wall switches, rotary dimmers and outlets.
+
+We want to combine existing electrical core devices listed or certified for the US market with custom, substantial real-metal visible parts. The concept includes a toggle-style switch, rotary push-on/off dimmer, duplex outlet, and coordinated one- and two-gang plates. Brass and stainless steel are candidate materials, with consistent brushed or polished finishes. Please suggest suitable manufacturing methods, finishes and construction. The attached image illustrates the design direction; final dimensions and construction are still in development.
+
+For the dimmer, please propose an existing rotary core compatible with dimmable LED lamps. We are particularly interested in trailing-edge (reverse-phase / ELV) options where appropriate. Please identify its dimming method, compatible LED load range, neutral-wire requirement, on/off operation and any lamp compatibility limitations. Alternatives are welcome.
+
+Products should fit standard US wall boxes and be intended for 120 V / 60 Hz. Please identify the core manufacturer, model and US listing/certification, and explain how the custom metal parts, grounding and final assembly would be evaluated for applicable US safety certification. A certified core alone does not establish certification of the finished product.
+
+Proposed manufacturing steps: review the design and selected cores for DFM; produce prototype metal plates, inserts and controls; deburr and finish the visible parts; make and fit mounting and insulating components; assemble with the electrical cores and grounding hardware; inspect the finish and fit; and perform appropriate mechanical and electrical safety checks. Please propose your preferred process and identify which steps you perform in-house or subcontract. SOLIDWORKS 2026 files or STEP files are available for further engineering discussion with selected suppliers.
+
+Please provide:
+1. Your company profile, relevant OEM experience, examples and in-house capabilities.
+2. Candidate switch, dimmer and outlet cores, with datasheets and certification details; advise whether the pictured controls can be integrated without modifying the core.
+3. Recommended metal manufacturing, finishing, assembly and quality-control processes, including DFM support.
+4. Prototype cost and lead time, tooling / engineering costs, production MOQ and lead time.
+5. Indicative prices for 3-5 engineering samples, a 50-unit pilot, and production quantities of 100, 500, 1,000 and 5,000 units per product/configuration. State currency, price basis, assumptions, tooling, packaging, shipping and certification exclusions separately.
+6. Options for custom branding and packaging, plus your suggested route and estimated cost/timeline for finished-product certification.
+
+This is an early-stage inquiry, not a purchase commitment. Quantities are for price comparison and the final product mix is undecided. The attached PDF includes preliminary reference drawings. Selected suppliers can receive further engineering documentation and CAD under a confidentiality agreement. We welcome proposals for a long-term manufacturing partnership.
