@@ -53,7 +53,7 @@ def test_valid_assemblies_resolve(client, module_type, finish_scheme):
     assert "plate.1gang" in asset_keys
     assert "hardware.1gang.plate_screws" in asset_keys
 
-    if module_type in {"switch", "dimmer"}:
+    if module_type in {"switch", "dimmer", "outlet"}:
         assert body["assets_complete"] is True
         assert body["missing_assets"] == []
         assert module_key in asset_keys
@@ -120,21 +120,14 @@ def test_plate_and_screws_resolve_for_every_gang_count(client, gang_count):
     body = response.json()
     assert body["is_valid"] is True
     asset_keys = {asset["asset_key"] for asset in body["assets"]}
-    missing_keys = {item["asset_key"] for item in body["missing_assets"]}
-
     plate_key = f"plate.{gang_count}gang"
     screws_key = f"hardware.{gang_count}gang.plate_screws"
-    if gang_count == 1:
-        assert plate_key in asset_keys
-        assert screws_key in asset_keys
-    else:
-        assert plate_key in missing_keys
-        assert screws_key in missing_keys
-        assert plate_key not in asset_keys
-        assert screws_key not in asset_keys
+    assert plate_key in asset_keys
+    assert screws_key in asset_keys
+    assert body["assets_complete"] is True
 
 
-def test_multi_gang_mixed_modules_resolve_with_warnings(client):
+def test_multi_gang_mixed_modules_resolve_registered_assets(client):
     response = client.post(
         RESOLVE_URL,
         json={
@@ -149,19 +142,17 @@ def test_multi_gang_mixed_modules_resolve_with_warnings(client):
     assert response.status_code == 200
     body = response.json()
     assert body["is_valid"] is True
-    assert body["assets_complete"] is False
+    assert body["assets_complete"] is True
     assert body["assembly"]["modules"] == [
         {"slot_number": 1, "module_type": "outlet"},
         {"slot_number": 2, "module_type": "dimmer"},
     ]
-    missing_keys = {item["asset_key"] for item in body["missing_assets"]}
-    assert "plate.2gang" in missing_keys
-    assert "module.2gang.slot1.outlet" in missing_keys
-    assert "module.2gang.slot2.dimmer" in missing_keys
-    # Missing assets must not silently substitute another device.
-    assert all(
-        "switch" not in item["asset_key"] for item in body["missing_assets"]
-    )
+    assert body["missing_assets"] == []
+    keys = {item["asset_key"] for item in body["assets"]}
+    assert keys == {
+        "plate.2gang", "hardware.2gang.plate_screws",
+        "module.2gang.slot1.outlet", "module.2gang.slot2.dimmer",
+    }
 
 
 def test_slot_module_asset_keys_use_left_to_right_numbering(client):
@@ -185,11 +176,14 @@ def test_slot_module_asset_keys_use_left_to_right_numbering(client):
         for item in body["missing_assets"]
         if item["role"] == "module"
     }
-    assert missing_by_slot == {
-        1: "usb_c_outlet",
-        2: "switch",
-        3: "outlet",
-        4: "dimmer",
+    assert missing_by_slot == {1: "usb_c_outlet"}
+    module_keys = {
+        item["asset_key"] for item in body["assets"]
+        if item["asset_key"].startswith("module.")
+    }
+    assert module_keys == {
+        "module.4gang.slot2.switch", "module.4gang.slot3.outlet",
+        "module.4gang.slot4.dimmer",
     }
 
 

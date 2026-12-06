@@ -1,0 +1,2 @@
+# Local deployment client only; not part of the server runtime.
+huggingface_hub>=0.36,<2

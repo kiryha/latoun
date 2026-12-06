@@ -25,7 +25,7 @@ tab bar:
 Assembly | Materials | Assignments
 ```
 
-Read `docs/coding_briefs/configurator.md` first. This brief extends that system and reuses its
+Read `docs/web-config/coding_briefs/configurator.md` first. This brief extends that system and reuses its
 stack, database, and architecture.
 
 ---
@@ -55,7 +55,7 @@ these parameters live from the database.
 
 # 3. Technical Stack
 
-Same stack as the configurator (see `docs/coding_briefs/configurator.md` §4).
+Same stack as the configurator (see `docs/web-config/coding_briefs/configurator.md` §4).
 
 ```text
 Frontend:  React, TypeScript, Vite, Three.js, React Three Fiber, @react-three/drei
@@ -135,7 +135,7 @@ frontend/
 
 # 6. Data Model
 
-Reuses the existing `materials` table (see `docs/coding_briefs/configurator.md` §8.1). No
+Reuses the existing `materials` table (see `docs/web-config/coding_briefs/configurator.md` §8.1). No
 schema change was required.
 
 ```text

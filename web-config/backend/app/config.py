@@ -35,6 +35,11 @@ class Settings:
 
     def __init__(self) -> None:
         self.repository_root: Path = REPOSITORY_ROOT
+        self.read_only: bool = os.environ.get("LATOUN_READ_ONLY", "false").lower() in {"true", "1"}
+        self.frontend_dist: Path | None = (
+            _resolve_path("LATOUN_FRONTEND_DIST", "frontend/dist")
+            if os.environ.get("LATOUN_FRONTEND_DIST") else None
+        )
         self.database_path: Path = _resolve_path(
             "LATOUN_DATABASE_PATH", "data/latoun.sqlite"
         )

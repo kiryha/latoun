@@ -7,6 +7,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
+from fastapi.staticfiles import StaticFiles
 
 from .config import settings
 from .database import init_database
@@ -29,7 +30,36 @@ async def lifespan(app: FastAPI):
     yield
 
 
-app = FastAPI(title="Latoun Local Configurator", version="0.1.0", lifespan=lifespan)
+app = FastAPI(
+    title="Latoun Configurator", version="0.1.0", lifespan=lifespan,
+    docs_url=None if settings.read_only else "/docs",
+    redoc_url=None if settings.read_only else "/redoc",
+    openapi_url=None if settings.read_only else "/openapi.json",
+)
+
+
+@app.middleware("http")
+async def public_preview_access(request: Request, call_next):
+    # Only these API operations are needed by the public Assembly viewer.
+    # Default deny also protects future admin endpoints and conversion tools.
+    if settings.read_only and (
+        request.url.path == "/api" or request.url.path.startswith("/api/")
+    ):
+        allowed = {
+            ("GET", "/api/health"),
+            ("GET", "/api/catalog"),
+            ("POST", "/api/render/resolve"),
+        }
+        if (request.method, request.url.path) not in allowed:
+            return JSONResponse(
+                status_code=403,
+                content={"message": "This online preview is read-only."},
+            )
+    response = await call_next(request)
+    if settings.frontend_dist:
+        # Model filenames are stable across releases; never reuse an older GLB.
+        response.headers["Cache-Control"] = "no-store"
+    return response
 
 app.add_middleware(
     CORSMiddleware,
@@ -60,6 +90,12 @@ app.include_router(material_assignment_routes.router)
 app.include_router(wall_plate_manifest_routes.router)
 
 
-@app.get("/")
-def root() -> dict[str, str]:
-    return {"service": "latoun-configurator", "docs": "/docs"}
+if settings.frontend_dist:
+    # Register after the API routers so /api stays on FastAPI.
+    app.mount(
+        "/", StaticFiles(directory=settings.frontend_dist, html=True), name="frontend"
+    )
+else:
+    @app.get("/")
+    def root() -> dict[str, str]:
+        return {"service": "latoun-configurator", "docs": "/docs"}

@@ -294,7 +294,8 @@ def test_inactive_entries_ignored_by_assembly(client, isolated_manifest: Path):
     )
     body = resolve.json()
     missing_keys = {item["asset_key"] for item in body["missing_assets"]}
-    assert "module.1gang.slot01.switch" in missing_keys
+    # Resolution reports canonical unpadded keys, even for a legacy registry.
+    assert "module.1gang.slot1.switch" in missing_keys
 
 
 def test_list_module_types_includes_sort_order(client):

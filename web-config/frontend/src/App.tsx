@@ -3,10 +3,12 @@ import { AssignmentsManager } from "./assignments/AssignmentsManager";
 import { Configurator } from "./configurator/Configurator";
 import { GeometryTab } from "./geometry/GeometryTab";
 import { MaterialsManager } from "./materials/MaterialsManager";
+import { isAdminMode } from "./configurator/adminMode";
 
 type Tab = "assembly" | "geometry" | "materials" | "assignments";
 
 export default function App() {
+  const adminMode = isAdminMode();
   const [activeTab, setActiveTab] = useState<Tab>("assembly");
   const [geometryDirty, setGeometryDirty] = useState(false);
 
@@ -37,6 +39,7 @@ export default function App() {
           >
             Assembly
           </button>
+          {adminMode && <>
           <button
             type="button"
             role="tab"
@@ -64,6 +67,7 @@ export default function App() {
           >
             Assignments
           </button>
+          </>}
         </nav>
       </header>
 

@@ -17,4 +17,5 @@ web-config/data/threejs_scene.json
 
 # Environment
 .env
+.env.local
 .tmp

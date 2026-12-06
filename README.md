@@ -1,4 +1,4 @@
-![Data Model](docs/images/data_model_overview.jpg)
+![Data Model](docs/images/product-model/data_model_overview.jpg)
 
 # Latoun Product Model — Configurable Architectural Electrical Hardware
 
@@ -14,7 +14,9 @@ This project defines the **Latoun Product Model**, or **LPM**:
 
 This repository is the shared home for the wider Latoun project. It contains the product documentation, local web configurator, project-development tools, and a separately owned CAD workspace.
 
-> **Run the v0.1 configurator:** open `web-config/`, run `setup_local.bat` once, then `run_local.bat`. See [docs/running.md](docs/running.md) for full instructions. The app opens at http://localhost:5173 and the API docs at http://localhost:8000/docs.
+> **Run the v0.1 configurator:** open `web-config/`, run `setup_local.bat` once, then `run_local.bat`. See [docs/web-config/running.md](docs/web-config/running.md) for full instructions. The app opens at http://localhost:5173 and the API docs at http://localhost:8000/docs.
+
+For hosting and release updates, see [the Hugging Face deployment guide](docs/web-config/hugging-face.md). The [configurator documentation index](docs/web-config/README.md) links local development and coding briefs.
 
 For the preliminary supplier inquiry and instructions to regenerate its PDF and Alibaba text, see [docs/rfq.md](docs/rfq.md).
 
@@ -1472,8 +1474,8 @@ hardware_type:
 
 The manifest lives at `web-config/config/wall_plates/asset_manifest.json` and the GLB
 files under `web-config/frontend/public/assets/wall_plates/`. See
-[docs/coding_briefs/aset_manifest_manager.md](docs/coding_briefs/aset_manifest_manager.md)
-and [docs/coding_briefs/data_management.md](docs/coding_briefs/data_management.md)
+[docs/web-config/coding_briefs/aset_manifest_manager.md](docs/web-config/coding_briefs/aset_manifest_manager.md)
+and [docs/web-config/coding_briefs/data_management.md](docs/web-config/coding_briefs/data_management.md)
 for the full contract.
 
 Production GLBs are exported directly from Houdini with semantic placeholder
@@ -1754,16 +1756,23 @@ latoun/
 ├── README.md
 ├── .gitignore
 ├── docs/
-│   ├── coding_briefs/
+│   ├── README.md
+│   ├── web-config/
+│   │   ├── README.md
+│   │   ├── running.md
+│   │   ├── hugging-face.md
+│   │   └── coding_briefs/
 │   ├── images/
-│   ├── rfq.md
-│   └── running.md
+│   │   └── product-model/
+│   └── rfq.md
 ├── web-config/
 │   ├── backend/
 │   ├── frontend/
 │   ├── config/
 │   ├── data/
 │   ├── scripts/
+│   ├── deploy/huggingface/
+│   ├── deploy_hf.bat
 │   ├── .env.example
 │   ├── setup_local.bat
 │   └── run_local.bat
@@ -2155,7 +2164,7 @@ Make BOM generation a backend service.
 Make pricing a backend service.
 Make 3D asset resolution a backend service.
 Keep MVP local-first.
-Prepare for Docker deployment later.
+Deploy read-only previews through web-config/scripts/deploy_hf.py.
 ```
 
 The first useful app does not need checkout. It needs to prove that the Latoun Product Model works.

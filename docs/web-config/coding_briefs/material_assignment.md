@@ -782,7 +782,7 @@ Assembly | Materials | Assignments
 
 The `Assignments` tab is an internal administration tool for finish-scheme material bindings and live preview.
 
-Assignment States persist viewport assemblies used by the Assignments tab for geometry (created via Assembly Save Current State or the API). See `docs/coding_briefs/configurator.md` §8.3.
+Assignment States persist viewport assemblies used by the Assignments tab for geometry (created via Assembly Save Current State or the API). See `docs/web-config/coding_briefs/configurator.md` §8.3.
 
 The future customer-facing configurator should not expose the Assignments tab (and should hide Assembly admin actions via `VITE_ADMIN_MODE=false`).
 
