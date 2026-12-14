@@ -3,7 +3,7 @@
 These documents describe implementation requirements and design history. Use
 the [configurator overview](../README.md), [local guide](../running.md) and
 [HF deployment guide](../hugging-face.md) for current operation. Paths in older
-examples are relative to `web-config/` unless explicitly rooted at the repository.
+examples are relative to `configurator/` unless explicitly rooted at the repository.
 
 - [Configurator architecture and assembly behavior](configurator.md)
 - [Geometry data management](data_management.md)

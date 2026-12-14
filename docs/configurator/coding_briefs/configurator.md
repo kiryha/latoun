@@ -203,21 +203,22 @@ The frontend receives a resolved render state from the backend.
 
 # 6. Repository Structure
 
-The active application lives entirely under `web-config/`. The following
+The active application lives entirely under `configurator/`. The following
 application paths in this brief are relative to that folder.
 
 ```text
 latoun/
 ├── README.md
 ├── docs/
-│   ├── web-config/
+│   ├── configurator/
 │   │   ├── README.md
 │   │   ├── running.md
 │   │   ├── hugging-face.md
-│   │   └── coding_briefs/
+│   │   ├── coding_briefs/
+│   │   └── images/product-model/
+│   ├── project/
 │   └── images/
-│       └── product-model/
-├── web-config/
+├── configurator/
 │   ├── backend/app/
 │   ├── backend/tests/
 │   ├── frontend/src/
@@ -232,7 +233,7 @@ latoun/
 │   ├── setup_local.bat
 │   ├── run_local.bat
 │   └── .env.example
-├── project-dev/
+├── project/
 └── cad/                         # separately owned CAD project
 ```
 

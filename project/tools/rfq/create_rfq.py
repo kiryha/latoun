@@ -1,6 +1,6 @@
 """Build the preliminary supplier RFQ. Requires reportlab, Pillow and pypdf.
 
-Example: python tools/rfq/create_rfq.py --image PATH --drawings PATH --output-dir PATH
+Example: python project/tools/rfq/create_rfq.py --image PATH --drawings PATH --output-dir PATH
 """
 import argparse
 from io import BytesIO

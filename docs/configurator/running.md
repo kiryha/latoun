@@ -9,7 +9,7 @@ Materials and Assignments. HF hosts the shareable Assembly preview. See the
 Install Python 3.11+, Node.js 20+ with npm, and Git. From the repository root:
 
 ```powershell
-cd web-config
+cd configurator
 .\setup_local.bat
 .\run_local.bat
 ```
@@ -43,12 +43,12 @@ option does not create or register geometry.
 
 | Source | Location relative to the repository root |
 |---|---|
-| Catalog, materials, finishes, assignments, saved states | `web-config/data/latoun.sqlite` |
-| Geometry registry | `web-config/config/wall_plates/asset_manifest.json` |
-| Browser geometry | `web-config/frontend/public/assets/wall_plates/*.glb` |
-| Environment and textures | `web-config/frontend/public/` |
-| Backend resolution and BOM logic | `web-config/backend/app/services/` |
-| Rendering | `web-config/frontend/src/three/` |
+| Catalog, materials, finishes, assignments, saved states | `configurator/data/latoun.sqlite` |
+| Geometry registry | `configurator/config/wall_plates/asset_manifest.json` |
+| Browser geometry | `configurator/frontend/public/assets/wall_plates/*.glb` |
+| Environment and textures | `configurator/frontend/public/` |
+| Backend resolution and BOM logic | `configurator/backend/app/services/` |
+| Rendering | `configurator/frontend/src/three/` |
 
 The frontend sends semantic choices to the backend and receives resolved assets
 and material parameters. Keep product rules in backend services and data.
@@ -56,7 +56,7 @@ and material parameters. Keep product rules in backend services and data.
 ## Geometry exports
 
 Export production web geometry directly from Houdini as `.glb` into
-`web-config/frontend/public/assets/wall_plates/`:
+`configurator/frontend/public/assets/wall_plates/`:
 
 1. Assign reusable placeholder materials such as `/mat/primary_metal` through
    primitive `shop_materialpath` attributes.
@@ -78,16 +78,16 @@ workflow does not modify CAD files.
 
 ## Configuration overrides
 
-`web-config/.env.example` lists the settings. The backend reads process
+`configurator/.env.example` lists the settings. The backend reads process
 environment variables; `run_local.bat` does not automatically load `.env`.
 Set backend overrides before starting it, for example from the repository root:
 
 ```powershell
 $env:LATOUN_BLENDER_EXECUTABLE = 'C:\Program Files\Blender Foundation\Blender 5.2\blender.exe'
-.\web-config\run_local.bat
+.\configurator\run_local.bat
 ```
 
-Vite reads frontend overrides from `web-config/frontend/.env.local` (ignored
+Vite reads frontend overrides from `configurator/frontend/.env.local` (ignored
 by Git). The default API base is same-origin `/api`, proxied to port 8000 by
 Vite. Local admin mode defaults to enabled.
 
@@ -96,10 +96,10 @@ Vite. Local admin mode defaults to enabled.
 From the repository root:
 
 ```powershell
-Push-Location web-config/backend
+Push-Location configurator/backend
 & ..\.venv\Scripts\python.exe -m pytest -q
 Pop-Location
-Push-Location web-config/frontend
+Push-Location configurator/frontend
 npm test
 npm run build
 Pop-Location

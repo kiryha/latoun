@@ -25,7 +25,7 @@ downloadable by visitors. See [visibility documentation](https://huggingface.co/
 Run these commands from the **Latoun repository root** in PowerShell:
 
 ```powershell
-python -m pip install -r web-config/deploy/huggingface/requirements.txt
+python -m pip install -r configurator/deploy/huggingface/requirements.txt
 hf auth login
 hf auth whoami
 ```
@@ -47,10 +47,10 @@ in HF Settings and copy the direct app URL shown by HF's embed/open-app action.
 3. Run the following from the repository root:
 
    ```powershell
-   .\web-config\deploy_hf.bat
+   .\configurator\deploy_hf.bat
    ```
 
-   Equivalent: `python web-config/scripts/deploy_hf.py`.
+   Equivalent: `python configurator/scripts/deploy_hf.py`.
 4. Open the [Space](https://huggingface.co/spaces/kiryha-krysko/latoun), watch
    **Build logs** and then **Container logs**, and wait for **Running**.
 5. Reload the direct app link. Check plate sizes, devices, finishes, viewport
@@ -64,12 +64,12 @@ Manage source control separately with GitHub Desktop.
 
 | Local change | What to update before running the same deployment command |
 |---|---|
-| Replace existing geometry | Export the replacement `.glb` into `web-config/frontend/public/assets/wall_plates/` using the same filename and semantic bindings |
-| Add, rename or remove a model | Update the GLBs and `web-config/config/wall_plates/asset_manifest.json` together; remove/deactivate obsolete entries |
+| Replace existing geometry | Export the replacement `.glb` into `configurator/frontend/public/assets/wall_plates/` using the same filename and semantic bindings |
+| Add, rename or remove a model | Update the GLBs and `configurator/config/wall_plates/asset_manifest.json` together; remove/deactivate obsolete entries |
 | Adjust plate/module availability | Edit local module/catalog data and manifest registrations; verify relevant assemblies locally |
-| Materials, finishes or assignments | Save in the local app; the uploader snapshots `web-config/data/latoun.sqlite`, preserving edits beyond seed defaults |
-| Textures or environment | Put files under `web-config/frontend/public/` and use same-origin public URLs; update references where applicable |
-| React, API or product logic | Edit `web-config/frontend/src/` or `web-config/backend/app/`, run tests, then deploy |
+| Materials, finishes or assignments | Save in the local app; the uploader snapshots `configurator/data/latoun.sqlite`, preserving edits beyond seed defaults |
+| Textures or environment | Put files under `configurator/frontend/public/` and use same-origin public URLs; update references where applicable |
+| React, API or product logic | Edit `configurator/frontend/src/` or `configurator/backend/app/`, run tests, then deploy |
 | Python or frontend dependencies | Update requirements or package files, including `package-lock.json`; HF rebuilds dependencies |
 | Documentation only | Commit locally as usual; deployment is only needed if the Space README template changes |
 
@@ -88,7 +88,7 @@ Unregistered module combinations can still produce the app's intended missing
 asset placeholders; verification is not a certification of every product option.
 
 Local `.env` files, credentials, `.venv`, `node_modules`, backup folders, test
-data, scene exports, documentation, project-dev and CAD are excluded. Hidden
+data, scene exports, documentation, project and CAD are excluded. Hidden
 files under source trees are excluded. The current SQLite snapshot includes
 local saved assignment states, but public API routes do not expose them.
 
@@ -100,7 +100,7 @@ HF secrets, hardware settings and visibility are separate and remain untouched.
 To inspect a release without uploading:
 
 ```powershell
-.\web-config\deploy_hf.bat --prepare-only
+.\configurator\deploy_hf.bat --prepare-only
 ```
 
 The command prints an inspectable folder under ignored `.tmp/hf-deploy/`.
@@ -108,7 +108,7 @@ This folder includes a database snapshot; treat it like local project data.
 To label a deployment:
 
 ```powershell
-.\web-config\deploy_hf.bat --message "Update 2-gang geometry and brass finish"
+.\configurator\deploy_hf.bat --message "Update 2-gang geometry and brass finish"
 ```
 
 ## Runtime and persistence
@@ -138,10 +138,10 @@ page should still be reloaded after a deployment.
 Before publishing code changes, run from the repository root:
 
 ```powershell
-Push-Location web-config/backend
+Push-Location configurator/backend
 & ..\.venv\Scripts\python.exe -m pytest -q
 Pop-Location
-Push-Location web-config/frontend
+Push-Location configurator/frontend
 npm test
 npm run build
 Pop-Location
@@ -175,6 +175,6 @@ docker run --rm -p 7860:7860 latoun-hf
   release files; identify the prior working HF commit before restoring it.
   Restoring source Git alone does not restore the ignored local database.
 
-Keep a separate backup of `web-config/data/latoun.sqlite` before reseeding or
+Keep a separate backup of `configurator/data/latoun.sqlite` before reseeding or
 major material edits. Do not run `app.seed` as an update step: it can overwrite
 custom catalog data and clears assignment states.

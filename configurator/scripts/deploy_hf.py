@@ -88,7 +88,7 @@ def prepare_release(stage: Path) -> None:
     copy_tree(WEB_ROOT / "config", stage / "config")
     database_path = WEB_ROOT / "data/latoun.sqlite"
     if not database_path.is_file():
-        raise ValueError("Local database missing. Run web-config/setup_local.bat first.")
+        raise ValueError("Local database missing. Run configurator/setup_local.bat first.")
     (stage / "data").mkdir()
     # SQLite's backup API makes a consistent snapshot even with the local app open.
     with closing(sqlite3.connect(database_path.as_uri() + "?mode=ro", uri=True)) as source:

@@ -17,4 +17,4 @@ material assignments and GLBs are published together. Editing and geometry
 conversion remain in the local development app.
 
 The Space is a deployment destination, not the source repository. Update it
-using `web-config/scripts/deploy_hf.py` from the Latoun repository.
+using `configurator/scripts/deploy_hf.py` from the Latoun repository.

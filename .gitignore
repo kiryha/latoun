@@ -1,19 +1,19 @@
 # Python
-web-config/.venv/
+configurator/.venv/
 __pycache__/
-web-config/backend/__pycache__/
+configurator/backend/__pycache__/
 *.pyc
 .pytest_cache/
 
 # Node / frontend
-web-config/frontend/node_modules/
-web-config/frontend/dist/
-web-config/frontend/public/assets/backup/
+configurator/frontend/node_modules/
+configurator/frontend/dist/
+configurator/frontend/public/assets/backup/
 
 # Generated data (database is reproducible via the seed script)
-web-config/data/*.sqlite
-web-config/data/*.db
-web-config/data/threejs_scene.json
+configurator/data/*.sqlite
+configurator/data/*.db
+configurator/data/threejs_scene.json
 
 # Environment
 .env
