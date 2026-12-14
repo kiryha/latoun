@@ -214,8 +214,7 @@ latoun/
 │   │   ├── README.md
 │   │   ├── running.md
 │   │   ├── hugging-face.md
-│   │   ├── coding_briefs/
-│   │   └── images/product-model/
+│   │   └── coding_briefs/
 │   ├── project/
 │   └── images/
 ├── configurator/

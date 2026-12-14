@@ -34,7 +34,7 @@ All application paths below are relative to the repository root:
 | `configurator/deploy/huggingface/` | Docker and Space metadata templates |
 | `configurator/scripts/deploy_hf.py` | Release validation, snapshot and HF upload |
 | `docs/configurator/` | Configurator documentation and implementation briefs |
-| `docs/configurator/images/` | Configurator and product-model illustrations |
+| `docs/images/` | All documentation images |
 
 The local app is the authoring environment. HF hosts a replaceable release of
 its current data, not a second editable source of truth. Publishing does not
@@ -57,8 +57,6 @@ choices, mechanical interfaces, component SKUs, certification assumptions,
 manufacturing BOMs and prices must be reconciled with supplier evidence before
 they become production data. The data model and configurator support that work
 and can evolve with the selected product.
-
-![Product data model](images/product-model/data_model_overview.jpg)
 
 ---
 

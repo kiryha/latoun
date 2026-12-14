@@ -6,8 +6,8 @@
 - [Project overview and current direction](../README.md).
 - [CAD documentation](../cad/docs/): owned by the separately operated CAD project.
 
-Keep shared documentation images under `docs/images/`, using topic subfolders
-as needed. Configurator-specific images live under `docs/configurator/images/`.
+Keep all documentation images under `docs/images/`, using topic subfolders
+as needed, including images for configurator documentation.
 Keep configurator-specific
 documents under `docs/configurator/`; project documentation lives under
 `docs/project/`. Working evidence and quotations belong under `project/`,

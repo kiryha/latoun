@@ -1,5 +1,7 @@
 # Latoun
 
+![Latoun overview](docs/images/latoun-overview.jpg)
+
 Latoun is an early-stage architectural hardware project, starting with electrical wall devices for the US market: switches, rotary dimmers, outlets, and related visible hardware. The design direction is warm, tactile, and distinctive, with honest materials and a mid-century modern influence. The longer-term ambition can extend to other architectural hardware categories.
 
 This repository is the project's brain: it holds the knowledge, decisions, structured data, and tools used to develop, manufacture, and sell Latoun products. The configurator is one part of that work. The repository will grow with the project, from supplier exploration and product definition through sampling, manufacturing, launch, and sales.
